@@ -4,14 +4,21 @@ requires = ["uv_build>=0.9.26,<2.0"]
 
 [dependency-groups]
 dev = [
-  "calcipy[recommended]>=6.0.1",
   "linecast>=0.1.0",
   "textual>=1.0.0",
+]
+# Template-owned: `copier update` rewrites this group.
+# Add project dependencies to `dev` above or to `[project].dependencies`.
+# Keep these comments so project edits above merge cleanly.
+template = [
+  "calcipy[recommended]>=6.0.1",
+  "corallium>=2.2.0",
+  "pyright>=1.1.414",
 ]
 
 [project]
 authors = [
-  {email = "dev.act.kyle@gmail.com", name = "Kyle King"},
+  { email = "dev.act.kyle@gmail.com", name = "Kyle King" },
 ]
 classifiers = [
   "Development Status :: 1 - Planning",
@@ -45,7 +52,7 @@ textual = [
 [tool.commitizen]
 pre_bump_hooks = ["uv lock"]
 version = "0.0.1"
-version_files = ["pyproject.toml:^version", "chartui/__init__.py:^__version"]
+version_files = ["chartui/__init__.py:^__version", "pyproject.toml:^version"]
 
 [tool.mypy]
 check_untyped_defs = true
@@ -74,6 +81,7 @@ pythonVersion = "3.13"
 # Docs: https://github.com/charliermarsh/ruff
 # Tip: uv run ruff rule unused-noqa
 line-length = 120
+required-version = ">=0.17.6,<0.18.0"
 target-version = 'py313'
 
 [tool.ruff.format]
@@ -141,8 +149,8 @@ known-first-party = ['chartui']
   'unused-import', # imported but unused; consider adding to __all__ or using a redundant alias
 ]
 'spikes/*.py' = [
-  'import-private-name', # spikes intentionally drive linecast's private modules directly
   'implicit-namespace-package', # spikes/ has no __init__.py; it is a flat script directory, not a package
+  'import-private-name', # spikes intentionally drive linecast's private modules directly
   'no-self-use', # Glyphs implementations are dispatched polymorphically, even where to_char ignores self
   'print', # spikes render to the terminal by design
   'suspicious-non-cryptographic-random-usage', # sample data is deterministic test fixture data, not security-sensitive
@@ -156,7 +164,7 @@ known-first-party = ['chartui']
   'assert', # Use of `assert` detected
   'import-private-name', # Private name import `_<>` from external module
   'missing-return-type-private-function', # Missing return type annotation for private function `test_make_diffable`
-  'missing-return-type-undocumented-public-function', # Missing return type annotation for public function
+  'missing-return-type-public-function', # Missing return type annotation for public function
   'missing-type-function-argument', # Missing type annotation for function argument
   'pytest-missing-fixture-name-underscore', # flake8-pytest-style: fixture does not return
   'too-many-positional-arguments', # Too many positional arguments (6/5)
@@ -174,7 +182,7 @@ in_place = true
 trailing_comma_inline_array = true
 
 [tool.uv]
-default-groups = ["dev"]
+default-groups = ["dev", "template"]
 required-version = ">=0.9.0"
 
 [tool.uv.build-backend]

@@ -2,6 +2,6 @@
 
 from pprint import pprint
 
-from chartui import replace_me
+import chartui
 
-pprint(locals())  # ruff:ignore[p-print]
+pprint(vars(chartui))  # ruff:ignore[p-print]
