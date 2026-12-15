@@ -151,7 +151,7 @@ known-first-party = ['chartui']
 'spikes/*.py' = [
   'implicit-namespace-package', # spikes/ has no __init__.py; it is a flat script directory, not a package
   'import-private-name', # spikes intentionally drive linecast's private modules directly
-  'no-self-use', # Glyphs implementations are dispatched polymorphically, even where to_char ignores self
+  'unused-self', # Glyphs implementations are dispatched polymorphically, even where to_char ignores self
   'print', # spikes render to the terminal by design
   'suspicious-non-cryptographic-random-usage', # sample data is deterministic test fixture data, not security-sensitive
   'undocumented-public-class', # throwaway spike code, deleted once DESIGN.md is updated
