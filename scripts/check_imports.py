@@ -4,4 +4,4 @@ from pprint import pprint
 
 import chartui
 
-pprint(vars(chartui))  # ruff:ignore[p-print]
+pprint(vars(chartui))  # ruff:ignore[pprint]
